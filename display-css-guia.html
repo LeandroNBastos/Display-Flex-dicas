@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Display CSS — Hotel Paraíso</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f8;
+      color: #222;
+      min-height: 100vh;
+    }
+
+    /* ── TOPO ── */
+    .topo {
+      background: linear-gradient(135deg, #427AB5, #406AAF);
+      color: #fff;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topo h1 { font-size: 20px; font-weight: 700; }
+    .topo span { font-size: 13px; opacity: .8; background: rgba(255,255,255,.15); padding: 4px 12px; border-radius: 20px; }
+
+    /* ── LAYOUT ── */
+    .wrapper { max-width: 900px; margin: 0 auto; padding: 28px 20px; }
+
+    /* ── NAVEGAÇÃO ── */
+    .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .pill {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1.5px solid #c8d4e8;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #555;
+      transition: all .2s;
+    }
+    .pill:hover { border-color: #427AB5; color: #427AB5; }
+    .pill.on { background: #427AB5; color: #fff; border-color: #427AB5; }
+
+    /* ── CARDS ── */
+    .card {
+      background: #fff;
+      border: 1px solid #e0e6f0;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(64,106,175,.06);
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: #406AAF; margin-bottom: 6px; }
+    .card-sub { font-size: 13px; color: #666; margin-bottom: 16px; line-height: 1.6; }
+
+    /* ── ARENA (preview) ── */
+    .arena {
+      background: #eef1f7;
+      border-radius: 10px;
+      padding: 18px;
+      min-height: 80px;
+      border: 1px solid #d8e0ee;
+    }
+
+    /* ── BOXES DE DEMONSTRAÇÃO ── */
+    .box {
+      background: #427AB5;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .box.b2 { background: #406AAF; }
+    .box.b3 { background: #F7DD7D; color: #406AAF; }
+
+    /* ── CÓDIGO ── */
+    .code {
+      background: #1e2330;
+      color: #c9d1e0;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-top: 14px;
+      overflow-x: auto;
+      border-left: 4px solid #F7DD7D;
+    }
+    .kw  { color: #79b8ff; }
+    .vl  { color: #85e89d; }
+    .cm  { color: #6a737d; font-style: italic; }
+
+    /* ── BOTÕES DE PROPRIEDADE ── */
+    .prop-label { font-size: 12px; color: #888; margin: 14px 0 6px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+    .prop-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .prop-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #d0d8ea;
+      background: #f4f6fb;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #555;
+      transition: all .15s;
+      font-family: 'Consolas', monospace;
+    }
+    .prop-btn:hover { border-color: #427AB5; color: #427AB5; }
+    .prop-btn.on { background: #406AAF; color: #fff; border-color: #406AAF; }
+
+    /* ── SEÇÕES ── */
+    .secao { display: none; }
+    .secao.ativo { display: block; }
+
+    /* ── TAGS ── */
+    .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin: 3px 3px 0 0; }
+    .t-verde { background: #d1fae5; color: #065f46; }
+    .t-azul  { background: #dbeafe; color: #1e40af; }
+    .t-laran { background: #ffedd5; color: #9a3412; }
+
+    /* ── FLEX DEMO ── */
+    .flex-demo {
+      display: flex;
+      gap: 10px;
+      transition: all .3s;
+      min-height: 60px;
+    }
+
+    /* ── GRID DEMO ── */
+    .grid-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      transition: all .3s;
+    }
+
+    /* ── TABELA RESUMO ── */
+    .tabela { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    .tabela th { background: #406AAF; color: #fff; padding: 10px 14px; text-align: left; }
+    .tabela td { padding: 10px 14px; border-bottom: 1px solid #e8eef6; }
+    .tabela tr:nth-child(even) td { background: #f4f7fc; }
+    .tabela tr:hover td { background: #e8f0fb; }
+
+    /* ── BOTÃO DICA ── */
+    .dica {
+      background: #fffbeb;
+      border-left: 4px solid #F7DD7D;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #78350f;
+      margin-bottom: 16px;
+    }
+    .dica strong { color: #92400e; }
+
+    /* ── RODAPÉ ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: #999;
+      border-top: 1px solid #e0e6f0;
+      margin-top: 20px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topo">
+    <h1>📺 Guia Interativo — display CSS</h1>
+    <span>Hotel Paraíso · Consulta Offline</span>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- NAVEGAÇÃO -->
+    <div class="nav-pills">
+      <button class="pill on"  onclick="ir('bloco',  this)">block / inline</button>
+      <button class="pill"     onclick="ir('flex',   this)">flexbox</button>
+      <button class="pill"     onclick="ir('grid',   this)">grid</button>
+      <button class="pill"     onclick="ir('none',   this)">none / hidden</button>
+      <button class="pill"     onclick="ir('resumo', this)">resumo geral</button>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SEÇÃO 1 — BLOCK / INLINE
+    ══════════════════════════════════════ -->
+    <div class="secao ativo" id="sec-bloco">
+
+      <div class="dica"><strong>Conceito:</strong> Todo elemento HTML tem um valor padrão de display. Você pode sobrescrever com CSS para mudar como ele se comporta na página.</div>
+
+      <div class="card">
+        <div class="card-title">display: block</div>
+        <div class="card-sub">O elemento ocupa a largura toda e empurra o próximo para baixo. É o padrão de <code>div</code>, <code>p</code>, <code>h1</code>, <code>section</code>, <code>header</code> e <code>footer</code>.</div>
+        <div class="arena">
+          <div class="box" style="margin-bottom:10px">Elemento A — ocupa a linha inteira</div>
+          <div class="box b2" style="margin-bottom:10px">Elemento B — vai para a linha de baixo</div>
+          <div class="box b3">Elemento C — idem</div>
+        </div>
+        <div class="code">
+<span class="kw">div</span> {
+  <span class="kw">display</span>: <span class="vl">block</span>; <span class="cm">/* padrão — ocupa 100% da largura */</span>
+}
+        </div>
+        <div style="margin-top:12px">
+          <span class="tag t-verde">div</span>
+          <span class="tag t-verde">p</span>
+          <span class="tag t-verde">h1 – h6</span>
+          <span class="tag t-verde">section</span>
+          <span class="tag t-verde">header</span>
+          <span class="tag t-verde">footer</span>
+          <span class="tag t-verde">nav</span>
+          <span class="tag t-verde">main</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">display: inline</div>
+        <div class="card-sub">O elemento só ocupa o espaço do seu conteúdo e convive na mesma linha com os vizinhos. <strong>Não aceita</strong> <code>width</code> nem <code>height</code>.</div>
+        <div class="arena" style="line-height:2.5">
+          <span class="box" style="display:inline;padding:6px 14px;border-radius:6px;margin-right:6px">Elem A</span>
+          <span class="box b2" style="display:inline;padding:6px 14px;border-radius:6px;margin-right:6px">Elem B</span>
+          <span class="box b3" style="display:inline;padding:6px 14px;border-radius:6px">Elem C</span>
+        </div>
+        <div class="code">
+<span class="kw">span</span> {
+  <span class="kw">display</span>: <span class="vl">inline</span>; <span class="cm">/* padrão — só o tamanho do conteúdo */</span>
+}
+        </div>
+        <div style="margin-top:12px">
+          <span class="tag t-azul">span</span>
+          <span class="tag t-azul">a</span>
+          <span class="tag t-azul">strong</span>
+          <span class="tag t-azul">em</span>
+          <span class="tag t-azul">label</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">display: inline-block</div>
+        <div class="card-sub">O melhor dos dois mundos: fica na mesma linha (como inline) mas aceita <code>width</code>, <code>height</code>, <code>margin</code> e <code>padding</code> (como block). Muito usado em botões e links de menu.</div>
+        <div class="arena">
+          <div class="box"  style="display:inline-block;width:110px;margin-right:10px">A — 110px</div>
+          <div class="box b2" style="display:inline-block;width:150px;margin-right:10px">B — 150px</div>
+          <div class="box b3" style="display:inline-block;width:90px">C — 90px</div>
+        </div>
+        <div class="code">
+<span class="kw">button</span>, <span class="kw">.menu a</span> {
+  <span class="kw">display</span>: <span class="vl">inline-block</span>; <span class="cm">/* mesma linha + tamanho definível */</span>
+  <span class="kw">width</span>: <span class="vl">120px</span>;
+  <span class="kw">padding</span>: <span class="vl">10px</span>;
+}
+        </div>
+        <div style="margin-top:12px">
+          <span class="tag t-laran">botões</span>
+          <span class="tag t-laran">links de menu</span>
+          <span class="tag t-laran">badges</span>
+          <span class="tag t-laran">tags</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SEÇÃO 2 — FLEXBOX
+    ══════════════════════════════════════ -->
+    <div class="secao" id="sec-flex">
+
+      <div class="dica"><strong>Regra de ouro:</strong> O <code>display: flex</code> vai no <strong>pai</strong>. Ele controla como os <strong>filhos</strong> se organizam. Os filhos não precisam de nada extra.</div>
+
+      <div class="card">
+        <div class="card-title">display: flex — experimente ao vivo</div>
+        <div class="card-sub">Altere as propriedades abaixo e veja o resultado em tempo real.</div>
+
+        <div class="arena">
+          <div class="flex-demo" id="flex-demo">
+            <div class="box">A</div>
+            <div class="box b2">B</div>
+            <div class="box b3">C</div>
+          </div>
+        </div>
+
+        <div class="prop-label">flex-direction</div>
+        <div class="prop-row">
+          <button class="prop-btn on" onclick="setFlex('dir','row',this)">row</button>
+          <button class="prop-btn" onclick="setFlex('dir','column',this)">column</button>
+          <button class="prop-btn" onclick="setFlex('dir','row-reverse',this)">row-reverse</button>
+          <button class="prop-btn" onclick="setFlex('dir','column-reverse',this)">column-reverse</button>
+        </div>
+
+        <div class="prop-label">justify-content — eixo principal (onde os itens ficam distribuídos)</div>
+        <div class="prop-row">
+          <button class="prop-btn on" onclick="setFlex('jc','flex-start',this)">flex-start</button>
+          <button class="prop-btn" onclick="setFlex('jc','center',this)">center</button>
+          <button class="prop-btn" onclick="setFlex('jc','flex-end',this)">flex-end</button>
+          <button class="prop-btn" onclick="setFlex('jc','space-between',this)">space-between</button>
+          <button class="prop-btn" onclick="setFlex('jc','space-around',this)">space-around</button>
+          <button class="prop-btn" onclick="setFlex('jc','space-evenly',this)">space-evenly</button>
+        </div>
+
+        <div class="prop-label">align-items — eixo cruzado (alinhamento perpendicular)</div>
+        <div class="prop-row">
+          <button class="prop-btn on" onclick="setFlex('ai','stretch',this)">stretch</button>
+          <button class="prop-btn" onclick="setFlex('ai','center',this)">center</button>
+          <button class="prop-btn" onclick="setFlex('ai','flex-start',this)">flex-start</button>
+          <button class="prop-btn" onclick="setFlex('ai','flex-end',this)">flex-end</button>
+        </div>
+
+        <div class="prop-label">flex-wrap</div>
+        <div class="prop-row">
+          <button class="prop-btn on" onclick="setFlex('fw','nowrap',this)">nowrap</button>
+          <button class="prop-btn" onclick="setFlex('fw','wrap',this)">wrap</button>
+        </div>
+
+        <div class="code" id="flex-code">
+<span class="kw">.pai</span> {
+  <span class="kw">display</span>: <span class="vl">flex</span>;
+  <span class="kw">flex-direction</span>: <span class="vl">row</span>;
+  <span class="kw">justify-content</span>: <span class="vl">flex-start</span>;
+  <span class="kw">align-items</span>: <span class="vl">stretch</span>;
+  <span class="kw">flex-wrap</span>: <span class="vl">nowrap</span>;
+}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Aplicação no projeto Hotel Paraíso</div>
+        <div class="code">
+<span class="cm">/* nav: logo à esquerda, menu à direita */</span>
+<span class="kw">nav</span> {
+  <span class="kw">display</span>: <span class="vl">flex</span>;
+  <span class="kw">justify-content</span>: <span class="vl">space-between</span>;
+  <span class="kw">align-items</span>: <span class="vl">center</span>;
+  <span class="kw">padding</span>: <span class="vl">0 30px</span>;
+}
+
+<span class="cm">/* faixa-bemvindo: centraliza h1, p e botão */</span>
+<span class="kw">.faixa-bemvindo</span> {
+  <span class="kw">display</span>: <span class="vl">flex</span>;
+  <span class="kw">flex-direction</span>: <span class="vl">column</span>;
+  <span class="kw">align-items</span>: <span class="vl">center</span>;
+  <span class="kw">justify-content</span>: <span class="vl">center</span>;
+}
+
+<span class="cm">/* formulário: dois grupos lado a lado */</span>
+<span class="kw">.formulario</span> {
+  <span class="kw">display</span>: <span class="vl">flex</span>;
+  <span class="kw">gap</span>: <span class="vl">24px</span>;
+  <span class="kw">flex-wrap</span>: <span class="vl">wrap</span>; <span class="cm">/* quebra em telas pequenas */</span>
+}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SEÇÃO 3 — GRID
+    ══════════════════════════════════════ -->
+    <div class="secao" id="sec-grid">
+
+      <div class="dica"><strong>Diferença chave:</strong> Flex controla <strong>1 direção</strong> (linha ou coluna). Grid controla <strong>2 direções</strong> ao mesmo tempo (linhas E colunas).</div>
+
+      <div class="card">
+        <div class="card-title">display: grid — experimente ao vivo</div>
+        <div class="card-sub">Altere o número de colunas e veja os 6 elementos se reorganizarem automaticamente.</div>
+
+        <div class="arena">
+          <div class="grid-demo" id="grid-demo">
+            <div class="box">1</div>
+            <div class="box b2">2</div>
+            <div class="box b3">3</div>
+            <div class="box b2">4</div>
+            <div class="box">5</div>
+            <div class="box b3">6</div>
+          </div>
+        </div>
+
+        <div class="prop-label">grid-template-columns</div>
+        <div class="prop-row">
+          <button class="prop-btn" onclick="setGrid('1fr',this)">1 coluna</button>
+          <button class="prop-btn" onclick="setGrid('1fr 1fr',this)">2 colunas</button>
+          <button class="prop-btn on" onclick="setGrid('1fr 1fr 1fr',this)">3 colunas</button>
+          <button class="prop-btn" onclick="setGrid('1fr 1fr 1fr 1fr',this)">4 colunas</button>
+          <button class="prop-btn" onclick="setGrid('repeat(auto-fit, minmax(120px, 1fr))',this)">auto-fit</button>
+          <button class="prop-btn" onclick="setGrid('2fr 1fr',this)">2fr + 1fr</button>
+        </div>
+
+        <div class="prop-label">gap (espaço entre os itens)</div>
+        <div class="prop-row">
+          <button class="prop-btn" onclick="setGap('0px',this)">0</button>
+          <button class="prop-btn on" onclick="setGap('10px',this)">10px</button>
+          <button class="prop-btn" onclick="setGap('20px',this)">20px</button>
+          <button class="prop-btn" onclick="setGap('30px',this)">30px</button>
+        </div>
+
+        <div class="code" id="grid-code">
+<span class="kw">.galeria</span> {
+  <span class="kw">display</span>: <span class="vl">grid</span>;
+  <span class="kw">grid-template-columns</span>: <span class="vl">1fr 1fr 1fr</span>;
+  <span class="kw">gap</span>: <span class="vl">10px</span>;
+}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">grid-column: span — destacar uma imagem</div>
+        <div class="card-sub">Você pode fazer um item ocupar mais de uma coluna usando <code>grid-column: span N</code>. Muito útil para galeria de fotos com imagem destaque.</div>
+        <div class="arena">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+            <div class="box" style="grid-column:span 3;padding:20px">Imagem destaque — span 3 (ocupa tudo)</div>
+            <div class="box b2">Foto 2</div>
+            <div class="box b3">Foto 3</div>
+            <div class="box b2">Foto 4</div>
+          </div>
+        </div>
+        <div class="code">
+<span class="kw">.welcome</span> {
+  <span class="kw">display</span>: <span class="vl">grid</span>;
+  <span class="kw">grid-template-columns</span>: <span class="vl">1fr 1fr 1fr</span>;
+  <span class="kw">gap</span>: <span class="vl">16px</span>;
+  <span class="kw">padding</span>: <span class="vl">20px</span>;
+}
+
+<span class="cm">/* Primeira imagem ocupa a linha inteira */</span>
+<span class="kw">.welcome img:first-child</span>,
+<span class="kw">.welcome .destaque:first-child</span> {
+  <span class="kw">grid-column</span>: <span class="vl">span 3</span>; <span class="cm">/* ocupa as 3 colunas */</span>
+}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Flex vs Grid — quando usar cada um</div>
+        <table class="tabela">
+          <tr>
+            <th>Situação</th>
+            <th>Use</th>
+            <th>Por quê</th>
+          </tr>
+          <tr>
+            <td>Logo + menu no header</td>
+            <td><code>flex</code></td>
+            <td>1 direção — linha</td>
+          </tr>
+          <tr>
+            <td>Centralizar texto na faixa</td>
+            <td><code>flex column</code></td>
+            <td>1 direção — coluna</td>
+          </tr>
+          <tr>
+            <td>Galeria de fotos</td>
+            <td><code>grid</code></td>
+            <td>linhas E colunas</td>
+          </tr>
+          <tr>
+            <td>Cards de serviços</td>
+            <td><code>grid auto-fit</code></td>
+            <td>responsivo automático</td>
+          </tr>
+          <tr>
+            <td>Formulário lado a lado</td>
+            <td><code>flex wrap</code></td>
+            <td>quebra em mobile</td>
+          </tr>
+          <tr>
+            <td>Botões de menu</td>
+            <td><code>flex</code> na <code>ul</code></td>
+            <td>itens em linha</td>
+          </tr>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SEÇÃO 4 — NONE / HIDDEN
+    ══════════════════════════════════════ -->
+    <div class="secao" id="sec-none">
+
+      <div class="dica"><strong>Atenção:</strong> <code>display: none</code> e <code>visibility: hidden</code> parecem iguais mas são diferentes. Clique para ver a diferença ao vivo.</div>
+
+      <div class="card">
+        <div class="card-title">display: none vs visibility: hidden</div>
+        <div class="card-sub">Observe o espaço que cada um ocupa (ou não ocupa) quando aplicado.</div>
+
+        <div class="arena" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-height:70px">
+          <div class="box" id="box-none">Caixa A</div>
+          <div class="box b2" id="box-hidden">Caixa B</div>
+          <div class="box b3">Caixa C</div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button onclick="toggleNone()" style="padding:10px 18px;border-radius:10px;border:1.5px solid #406AAF;background:#fff;color:#406AAF;font-weight:700;cursor:pointer;font-size:13px">
+            Alternar display:none (Caixa A)
+          </button>
+          <button onclick="toggleHidden()" style="padding:10px 18px;border-radius:10px;border:1.5px solid #406AAF;background:#fff;color:#406AAF;font-weight:700;cursor:pointer;font-size:13px">
+            Alternar visibility:hidden (Caixa B)
+          </button>
+        </div>
+
+        <div class="code" style="margin-top:16px">
+<span class="kw">display</span>: <span class="vl">none</span>;        <span class="cm">→ some E libera o espaço — como se não existisse</span>
+<span class="kw">visibility</span>: <span class="vl">hidden</span>;  <span class="cm">→ some MAS mantém o espaço reservado</span>
+<span class="kw">opacity</span>: <span class="vl">0</span>;          <span class="cm">→ transparente, ocupa espaço, ainda recebe cliques</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Uso prático no projeto</div>
+        <div class="code">
+<span class="cm">/* Mensagem de sucesso — oculta por padrão */</span>
+<span class="kw">.mensagem-sucesso</span> {
+  <span class="kw">display</span>: <span class="vl">none</span>;
+  <span class="kw">background</span>: <span class="vl">#d4edda</span>;
+  <span class="kw">padding</span>: <span class="vl">16px</span>;
+  <span class="kw">border-radius</span>: <span class="vl">10px</span>;
+}
+
+<span class="cm">/* JavaScript — mostrar ao salvar */</span>
+<span class="kw">function</span> salvar() {
+  document.getElementById(<span class="vl">'msg'</span>).style.display = <span class="vl">'block'</span>;
+}
+
+<span class="cm">/* Ocultar menu em tela pequena */</span>
+<span class="kw">@media</span> (max-width: <span class="vl">768px</span>) {
+  <span class="kw">.menu ul</span> { <span class="kw">display</span>: <span class="vl">none</span>; }
+}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SEÇÃO 5 — RESUMO
+    ══════════════════════════════════════ -->
+    <div class="secao" id="sec-resumo">
+
+      <div class="card">
+        <div class="card-title">Tabela de decisão rápida</div>
+        <table class="tabela">
+          <tr>
+            <th>Valor</th>
+            <th>Comportamento</th>
+            <th>Aceita width/height?</th>
+          </tr>
+          <tr><td><code>block</code></td><td>Ocupa linha inteira, empilha</td><td>Sim</td></tr>
+          <tr><td><code>inline</code></td><td>Mesma linha, só o conteúdo</td><td>Não</td></tr>
+          <tr><td><code>inline-block</code></td><td>Mesma linha + dimensionável</td><td>Sim</td></tr>
+          <tr><td><code>flex</code></td><td>Organiza filhos em 1 direção</td><td>Sim</td></tr>
+          <tr><td><code>grid</code></td><td>Organiza filhos em grade 2D</td><td>Sim</td></tr>
+          <tr><td><code>none</code></td><td>Some e libera espaço</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Regras de ouro para não errar</div>
+        <div class="code">
+<span class="cm">/* 1. display vai sempre no PAI, não no filho */</span>
+<span class="kw">nav</span> { <span class="kw">display</span>: <span class="vl">flex</span>; } <span class="cm">/* organiza img e div.menu */</span>
+
+<span class="cm">/* 2. flex-direction herda — sempre declare no elemento certo */</span>
+<span class="kw">body</span>  { <span class="kw">flex-direction</span>: <span class="vl">column</span>; } <span class="cm">/* só afeta filhos diretos do body */</span>
+<span class="kw">nav</span>   { <span class="kw">display</span>: <span class="vl">flex</span>; }           <span class="cm">/* cria novo contexto — não herda column */</span>
+
+<span class="cm">/* 3. Para centralizar na tela inteira */</span>
+<span class="kw">.tela</span> {
+  <span class="kw">display</span>: <span class="vl">flex</span>;
+  <span class="kw">justify-content</span>: <span class="vl">center</span>;  <span class="cm">/* horizontal */</span>
+  <span class="kw">align-items</span>: <span class="vl">center</span>;     <span class="cm">/* vertical */</span>
+  <span class="kw">height</span>: <span class="vl">100vh</span>;            <span class="cm">/* tela inteira */</span>
+}
+
+<span class="cm">/* 4. Grid responsivo sem media query */</span>
+<span class="kw">.galeria</span> {
+  <span class="kw">display</span>: <span class="vl">grid</span>;
+  <span class="kw">grid-template-columns</span>: <span class="vl">repeat(auto-fit, minmax(200px, 1fr))</span>;
+  <span class="kw">gap</span>: <span class="vl">16px</span>;
+}
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /wrapper -->
+
+  <footer>
+    📋 Guia Display CSS — Hotel Paraíso &nbsp;|&nbsp; Consulta Offline &nbsp;|&nbsp; 2026
+  </footer>
+
+  <script>
+    /* ── Navegação entre seções ── */
+    function ir(id, btn) {
+      document.querySelectorAll('.secao').forEach(function(s) {
+        s.classList.remove('ativo');
+      });
+      document.querySelectorAll('.pill').forEach(function(p) {
+        p.classList.remove('on');
+      });
+      document.getElementById('sec-' + id).classList.add('ativo');
+      btn.classList.add('on');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ── Flex ao vivo ── */
+    var flexState = { dir: 'row', jc: 'flex-start', ai: 'stretch', fw: 'nowrap' };
+
+    function setFlex(prop, val, btn) {
+      var demo = document.getElementById('flex-demo');
+      if (prop === 'dir') { demo.style.flexDirection    = val; flexState.dir = val; }
+      if (prop === 'jc')  { demo.style.justifyContent   = val; flexState.jc  = val; }
+      if (prop === 'ai')  { demo.style.alignItems        = val; flexState.ai  = val; demo.style.minHeight = '80px'; }
+      if (prop === 'fw')  { demo.style.flexWrap          = val; flexState.fw  = val; }
+
+      /* atualiza botões do grupo */
+      btn.closest('.prop-row').querySelectorAll('.prop-btn').forEach(function(b) {
+        b.classList.remove('on');
+      });
+      btn.classList.add('on');
+
+      /* atualiza código */
+      document.getElementById('flex-code').innerHTML =
+        '<span class="kw">.pai</span> {\n' +
+        '  <span class="kw">display</span>: <span class="vl">flex</span>;\n' +
+        '  <span class="kw">flex-direction</span>: <span class="vl">' + flexState.dir + '</span>;\n' +
+        '  <span class="kw">justify-content</span>: <span class="vl">' + flexState.jc  + '</span>;\n' +
+        '  <span class="kw">align-items</span>: <span class="vl">'     + flexState.ai  + '</span>;\n' +
+        '  <span class="kw">flex-wrap</span>: <span class="vl">'       + flexState.fw  + '</span>;\n}';
+    }
+
+    /* ── Grid ao vivo ── */
+    var gridState = { cols: '1fr 1fr 1fr', gap: '10px' };
+
+    function setGrid(cols, btn) {
+      gridState.cols = cols;
+      document.getElementById('grid-demo').style.gridTemplateColumns = cols;
+      btn.closest('.prop-row').querySelectorAll('.prop-btn').forEach(function(b) {
+        b.classList.remove('on');
+      });
+      btn.classList.add('on');
+      atualizaGridCode();
+    }
+
+    function setGap(gap, btn) {
+      gridState.gap = gap;
+      document.getElementById('grid-demo').style.gap = gap;
+      btn.closest('.prop-row').querySelectorAll('.prop-btn').forEach(function(b) {
+        b.classList.remove('on');
+      });
+      btn.classList.add('on');
+      atualizaGridCode();
+    }
+
+    function atualizaGridCode() {
+      document.getElementById('grid-code').innerHTML =
+        '<span class="kw">.galeria</span> {\n' +
+        '  <span class="kw">display</span>: <span class="vl">grid</span>;\n' +
+        '  <span class="kw">grid-template-columns</span>: <span class="vl">' + gridState.cols + '</span>;\n' +
+        '  <span class="kw">gap</span>: <span class="vl">' + gridState.gap + '</span>;\n}';
+    }
+
+    /* ── None / Hidden ── */
+    var noneOn = false, hiddenOn = false;
+
+    function toggleNone() {
+      noneOn = !noneOn;
+      document.getElementById('box-none').style.display = noneOn ? 'none' : 'block';
+    }
+
+    function toggleHidden() {
+      hiddenOn = !hiddenOn;
+      document.getElementById('box-hidden').style.visibility = hiddenOn ? 'hidden' : 'visible';
+    }
+  </script>
+
+</body>
+</html>
